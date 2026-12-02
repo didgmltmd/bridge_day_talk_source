@@ -17,8 +17,10 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, 'dist-pages');
 const dry = process.argv.includes('--dry');
 
-const run = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
-const read = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', shell: process.platform === 'win32' }).trim();
+// 윈도우에서 npx 는 .cmd 라 셸이 필요하다. git·gh 는 셸 없이 불러야 한글 글이 쪼개지지 않는다.
+const shell = (cmd) => process.platform === 'win32' && cmd === 'npx';
+const run = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, stdio: 'inherit', shell: shell(cmd) });
+const read = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', shell: shell(cmd) }).trim();
 
 // 1) 빌드
 run('npx', ['vite', 'build', '--mode', 'pages']);
@@ -73,7 +75,7 @@ try {
   run('gh', ['repo', 'clone', REPO, work]);
   for (const name of readdirSync(work)) if (name !== '.git') rmSync(join(work, name), { recursive: true, force: true });
   cpSync(out, work, { recursive: true });
-  run('git', ['add', '-A'], work);
+  run('git', ['-c', 'core.autocrlf=false', 'add', '-A'], work);
   if (!read('git', ['status', '--porcelain'], work)) {
     console.log('바뀐 것이 없어요.');
   } else {

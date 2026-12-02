@@ -1,11 +1,13 @@
 // 공개본(dist-pages)이 퀴즈 없이 끝까지 넘어가는지, 그림이 다 뜨는지 본다. 화면 캡처는 하지 않는다.
 //   npm run build:pages && node e2e/pages-smoke.mjs
+//   node e2e/pages-smoke.mjs https://didgmltmd.github.io/bridge_day_talk/   배포된 공개본을 볼 때
 import { execFileSync, spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const port = 5199;
-const server = spawn('npx', ['vite', 'preview', '--mode', 'pages', '--outDir', 'dist-pages', '--port', String(port), '--strictPort'], { shell: true, stdio: 'ignore' });
-const url = `http://localhost:${port}/`;
+const live = process.argv[2];
+const server = live ? null : spawn('npx', ['vite', 'preview', '--mode', 'pages', '--outDir', 'dist-pages', '--port', String(port), '--strictPort'], { shell: true, stdio: 'ignore' });
+const url = live ?? `http://localhost:${port}/`;
 let ok = true;
 const fail = (m) => { ok = false; console.error('실패:', m); };
 try {
@@ -43,7 +45,8 @@ try {
   await browser.close();
 } finally {
   // 미리보기 서버를 자식 프로세스까지 끝낸다(남으면 다음 실행이 막힌다)
-  if (process.platform === 'win32') {
+  if (!server) { /* 배포본: 띄운 서버 없음 */ }
+  else if (process.platform === 'win32') {
     try { execFileSync('taskkill', ['/pid', String(server.pid), '/t', '/f'], { stdio: 'ignore' }); } catch {}
   } else server.kill();
 }

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* 구간마다 바뀌는 강조색. @property로 등록해 색이 부드럽게 넘어가게 한다 */
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #38bdf8;
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+}
+
+/* OX 퀴즈·브릿지데이 사이트와 같은 남색 + 하늘색 */
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --color-night: #060b17;
+  --color-bg: #0b1222;
+  --color-surface: #121b30;
+  --color-raised: #19243e;
+  --color-line: #243250;
+  --color-ink: #eef2f8;
+  --color-sub: #9aa6bd;
+  --color-faint: #66728c;
+  --color-brand: #38bdf8;
+  --color-o: #38bdf8;
+  --color-x: #fb7185;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-night);
+  }
+  body {
+    margin: 0;
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+.deck-canvas {
+  transition: --accent 1.2s ease;
+}
+
+/* 글자 강조: 강조색에서 흰색으로 흐르는 그라데이션 글자 */
+.ink-accent {
+  background-image: linear-gradient(100deg, #ffffff 0%, var(--accent) 55%, color-mix(in oklab, var(--accent) 70%, #a5b4fc) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 아주 옅은 점 격자 배경 */
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0);
+  background-size: 2.4rem 2.4rem;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-canvas {
+    transition: none;
+  }
+}

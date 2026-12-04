@@ -1,3 +1,5 @@
+import { rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -29,10 +31,28 @@ function stripNotes(): Plugin {
   };
 }
 
+/** 공개본에서 빼는 그림 폴더(public/assets 아래). 석유한잔 구간은 공개본에 없다 */
+const PUBLIC_HIDDEN_ASSETS = ['petro'];
+
+/** 공개본 빌드 결과에서 쓰지 않는 그림 폴더를 지운다(public/ 은 통째로 복사되므로) */
+function dropHiddenAssets(): Plugin {
+  return {
+    name: 'drop-hidden-assets',
+    apply: 'build',
+    writeBundle(options) {
+      for (const dir of PUBLIC_HIDDEN_ASSETS) rmSync(`${options.dir}/assets/${dir}`, { recursive: true, force: true });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   // 어느 경로 아래에 올려도 돌도록 상대 경로로 만든다
   base: './',
-  plugins: [mode === 'pages' && stripNotes(), react(), tailwindcss()],
+  plugins: [mode === 'pages' && stripNotes(), react(), tailwindcss(), mode === 'pages' && dropHiddenAssets()],
+  resolve: {
+    // 공개본: 석유한잔 구간을 빈 목록으로 바꿔 글·수치가 JS에 들어가지 않게 한다
+    alias: mode === 'pages' ? [{ find: /^\.\/petro$/, replacement: fileURLToPath(new URL('./src/slides/petro.public.ts', import.meta.url)) }] : [],
+  },
   build: {
     outDir: mode === 'pages' ? 'dist-pages' : 'dist',
     emptyOutDir: true,

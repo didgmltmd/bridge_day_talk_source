@@ -31,7 +31,7 @@ export function Roadmap({ current, size, show = true }: { current: number; size:
           right: `${dot / 2}rem`,
           top: `${dot / 2 - 0.2}rem`,
           height: '0.4rem',
-          background: current < 0 ? 'linear-gradient(90deg, #a78bfa, #fb923c, #34d399, #38bdf8)' : 'var(--accent)',
+          background: current < 0 ? `linear-gradient(90deg, ${ROAD.map((id) => SECTIONS[id].accent).join(', ')})` : 'var(--accent)',
         }}
         initial={{ scaleX: from }}
         animate={{ scaleX: show ? to : from }}

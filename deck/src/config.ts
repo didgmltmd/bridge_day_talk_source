@@ -5,7 +5,7 @@
 // 공개본(`npm run build:pages`, GitHub Pages)에는 퀴즈 주소를 넣지 않는다.
 // 이 PC의 테일넷 주소가 공개 페이지에 새지 않게 하고, 퀴즈 서버가 없는 곳에서 QR·무대 이동을 끈다.
 
-/** GitHub Pages 공개본으로 빌드했나(발표자 메모·퀴즈 주소가 빠진다) */
+/** GitHub Pages 공개본으로 빌드했나(발표자 메모·석유한잔 구간·OX 퀴즈가 빠진다) */
 export const PUBLIC_BUILD = import.meta.env.MODE === 'pages';
 const DEFAULT_QUIZ = PUBLIC_BUILD ? '' : 'https://pc1.tail23f008.ts.net/ox/';
 
@@ -26,7 +26,7 @@ export const CONFIG = {
   dept: 'AI소프트웨어학과',
   quiz: {
     /** 퀴즈를 쓰나(주소가 없으면 QR을 감추고, 마지막 장 다음에 무대로 넘어가지 않는다) */
-    enabled: Boolean(quizBase),
+    enabled: !PUBLIC_BUILD && Boolean(quizBase),
     /** 청중이 QR로 들어올 주소 */
     joinUrl: quizBase,
     /** 마지막 장에서 넘어갈 무대 화면 */

@@ -3,10 +3,10 @@
 //   npm run publish:pages            빌드 → 검사 → 올리기
 //   npm run publish:pages -- --dry   빌드 → 검사까지만
 //
-// 공개본에는 발표자 메모와 퀴즈 주소(이 PC의 테일넷 주소)가 들어가지 않는다.
+// 공개본에는 발표자 메모, 석유한잔 구간, OX 퀴즈(장·QR·테일넷 주소)가 들어가지 않는다.
 // 검사에서 하나라도 걸리면 올리지 않는다.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +49,9 @@ const leaks = notes
   .filter((frag) => frag.length >= 6 && text.includes(frag));
 const banned = [/tail[0-9a-f]+\.ts\.net/i, /\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b/];
 const hits = banned.filter((re) => re.test(text)).map(String);
+// 석유한잔(이래가꼬) 구간: 회사·현장 글과 그림이 빠졌나
+for (const word of ['금호', '이래가꼬', '울산', '지게차', 'assets/petro']) if (text.includes(word)) hits.push(`석유한잔: ${word}`);
+if (existsSync(join(out, 'assets', 'petro'))) hits.push('석유한잔: assets/petro 폴더');
 
 if (notes.length === 0) throw new Error('발표자 메모를 하나도 찾지 못했어요. 검사 규칙을 확인해 주세요.');
 if (leaks.length || hits.length) {
@@ -57,7 +60,7 @@ if (leaks.length || hits.length) {
   for (const h of hits) console.error('  주소:', h);
   process.exit(1);
 }
-console.log(`검사 통과: 메모 ${notes.length}개 없음, 테일넷 주소 없음 (${files.length}개 파일)`);
+console.log(`검사 통과: 메모 ${notes.length}개·테일넷 주소·석유한잔 글과 그림 없음 (${files.length}개 파일)`);
 
 writeFileSync(join(out, '.nojekyll'), '');
 writeFileSync(

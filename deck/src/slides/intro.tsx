@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { CONFIG } from '../config';
 import { Roadmap } from '../deck/Roadmap';
-import { STAGES } from '../deck/sections';
+import { ROAD, STAGES } from '../deck/sections';
 import type { SlideDef, SlideProps } from '../deck/types';
 import { EASE, Reveal, TypeLines, Words } from '../ui/motion';
 import { Body, Title } from './kit';
@@ -130,7 +130,7 @@ function Road({ step }: SlideProps) {
       <div className="text-center">
         <Title text="문제의 크기만 달라졌고, *방법은 같았습니다*" className="text-[5rem]" />
         <Reveal delay={0.6} className="mt-[1.6rem] text-[2rem] font-semibold text-sub">
-          오늘은 네 곳에서 만난 문제를 이야기할게요
+          오늘은 {['', '한', '두', '세', '네', '다섯'][ROAD.length]} 곳에서 만난 문제를 이야기할게요
         </Reveal>
       </div>
       <Roadmap current={-1} size="full" show={step >= 0} />

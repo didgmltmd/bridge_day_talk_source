@@ -1,3 +1,4 @@
+import { PUBLIC_BUILD } from '../config';
 import type { SlideDef } from '../deck/types';
 import { CLOSING } from './closing';
 import { FESTIVAL } from './festival';
@@ -8,4 +9,13 @@ import { PETRO } from './petro';
 import { WALL } from './wall';
 
 /** 발표 순서: 여는 말 → 나(게임) → 학교(축제) → 기업(석유한잔) → 내 서비스(글자리) → 그 밖에도 → 맺음·OX 퀴즈 */
-export const SLIDES: SlideDef[] = [...INTRO, ...GAME, ...FESTIVAL, ...PETRO, ...GEUL, ...WALL, ...CLOSING];
+// 공개본(GitHub Pages): 석유한잔 구간과 OX 퀴즈 장을 뺀다. './petro'는 공개본 빌드에서 빈 목록으로 바뀐다(vite.config.ts).
+export const SLIDES: SlideDef[] = [
+  ...INTRO,
+  ...GAME,
+  ...FESTIVAL,
+  ...PETRO,
+  ...GEUL,
+  ...WALL,
+  ...(PUBLIC_BUILD ? CLOSING.filter((s) => s.id !== 'quiz') : CLOSING),
+];

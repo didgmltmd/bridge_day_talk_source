@@ -1,3 +1,4 @@
+import { PUBLIC_BUILD } from '../config';
 import type { SectionId, Stage } from './types';
 
 export interface SectionMeta {
@@ -19,8 +20,11 @@ export const SECTIONS: Record<SectionId, SectionMeta> = {
   closing: { label: '맺음', accent: '#38bdf8' },
 };
 
-/** 로드맵 순서 */
-export const ROAD: SectionId[] = ['game', 'festival', 'petro', 'geul'];
+/** 로드맵 순서(공개본에는 석유한잔이 없다) */
+export const ROAD: SectionId[] = PUBLIC_BUILD ? ['game', 'festival', 'geul'] : ['game', 'festival', 'petro', 'geul'];
+
+// 구간 번호(01, 02, …)는 로드맵 순서로 다시 매긴다
+for (const [i, id] of ROAD.entries()) SECTIONS[id].no = String(i + 1).padStart(2, '0');
 
 export const STAGES: { id: Stage; label: string; verb: string }[] = [
   { id: 'find', label: '발견', verb: '문제를 찾고' },

@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { PUBLIC_BUILD } from '../config';
 import type { SlideDef, SlideProps } from '../deck/types';
 import { CountUp, EASE } from '../ui/motion';
 import { Body, Title } from './kit';
@@ -17,7 +18,7 @@ const GROUPS: { id: Group; label: string; color: string; wave: number }[] = [
 ];
 
 /** 오늘 다룬 프로젝트는 star */
-const CARDS: { g: Group; name: string; line: string; star?: boolean }[] = [
+const ALL_CARDS: { g: Group; name: string; line: string; star?: boolean }[] = [
   { g: 'campus', name: '이랑', line: 'GitHub 협업을 배우는 팀 플랫폼' },
   { g: 'campus', name: 'HackScope', line: '해커톤 멘토·심사, 57명 실사용' },
   { g: 'campus', name: 'Actions 관리', line: 'AI가 태운 CI 3,000분 막기' },
@@ -65,6 +66,10 @@ const CARDS: { g: Group; name: string; line: string; star?: boolean }[] = [
   { g: 'way', name: '스킬 모음', line: '일하는 방법 정리' },
   { g: 'way', name: '멀티 에이전트', line: 'Claude·Codex·Gemini 분업' },
 ];
+
+/** 공개본(GitHub Pages)에서 빼는 카드 */
+const PUBLIC_HIDDEN = new Set(['석유한잔', 'OX 퀴즈']);
+const CARDS = PUBLIC_BUILD ? ALL_CARDS.filter((c) => !PUBLIC_HIDDEN.has(c.name)) : ALL_CARDS;
 
 const WAVES = 5;
 const FINAL = WAVES; // 마지막 동작: 전체 숫자

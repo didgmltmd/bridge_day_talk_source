@@ -40,7 +40,7 @@ export function Rail({ mode, active }: { mode: 'stage' | 'all' | 'plain' | 'none
         <motion.div
           key="rail"
           data-chrome="4단계 띠"
-          className="absolute bottom-[3.4rem] left-[7rem] z-20 flex items-center rounded-full bg-surface p-[0.4rem] ring-1 ring-white/5"
+          className="absolute bottom-[3.4rem] left-[10rem] z-20 flex items-center rounded-full bg-surface p-[0.4rem] ring-1 ring-white/5"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 18 }}
@@ -102,7 +102,7 @@ export function Chrome() {
           <motion.header
             key="header"
             data-chrome="머리글"
-            className="absolute top-[4.2rem] left-[7rem] z-20 flex items-center gap-[1.4rem]"
+            className="absolute top-[4.2rem] left-[10rem] z-20 flex items-center gap-[1.4rem]"
             initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.3, ease: EASE } }}
@@ -124,7 +124,7 @@ export function Chrome() {
         )}
       </AnimatePresence>
       <Rail mode={railMode} active={slide.stage} />
-      <div data-chrome="쪽 번호" className="absolute right-[7rem] bottom-[4.2rem] z-20 text-[1.2rem] font-semibold text-faint tabular-nums">
+      <div data-chrome="쪽 번호" className="absolute right-[10rem] bottom-[4.2rem] z-20 text-[1.2rem] font-semibold text-faint tabular-nums">
         {index + 1} <span className="text-line">/</span> {slides.length}
       </div>
       <div className="absolute inset-x-0 bottom-0 z-20 h-[0.3rem] bg-white/5">

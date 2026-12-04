@@ -32,11 +32,9 @@ const ALL_CARDS: { g: Group; name: string; line: string; star?: boolean }[] = [
   { g: 'campus', name: 'HoneyCoin', line: '축제 QR 결제' },
   { g: 'campus', name: 'Honey Barrel', line: '학과 프로젝트 전시(팀장)' },
   { g: 'campus', name: '축제 키오스크', line: '주문 한 번, 세 곳 실시간', star: true },
-  { g: 'campus', name: 'OX 퀴즈', line: '잠시 뒤 쓸 퀴즈' },
   { g: 'industry', name: '석유한잔', line: '공장 안전 통합관제', star: true },
   { g: 'industry', name: 'KTL 시험자동화', line: '연구원 현장 업무 연결(PM)' },
   { g: 'industry', name: 'SiC XRT 분석기', line: '웨이퍼 결함 검수(세라믹기술원)' },
-  { g: 'industry', name: '진주 산단 UX', line: '캡스톤 업무 시나리오' },
   { g: 'family', name: '스마트라이드', line: '택시 기사 앱·관리자' },
   { g: 'friends', name: '로아 캐릭터 조회', line: '첫 개인 프로젝트', star: true },
   { g: 'friends', name: '메이플 랭킹', line: '친구 6명 전투력 비교', star: true },
@@ -55,20 +53,18 @@ const ALL_CARDS: { g: Group; name: string; line: string; star?: boolean }[] = [
   { g: 'contest', name: '하루결', line: '전기 패턴으로 고독사 감지' },
   { g: 'contest', name: '설명해봐', line: '과제를 말로 설명하게' },
   { g: 'contest', name: 'TokenPass', line: '셀프결제 출구 인증 논문' },
-  { g: 'contest', name: '현대차 공모전', line: '차 안의 눈치 빠른 동승자(아이디어)' },
   { g: 'class', name: '정산 앱', line: '영수증 OCR 모임 정산' },
   { g: 'class', name: 'ScanAndGo', line: '셀프 쇼핑 앱' },
   { g: 'class', name: 'JoinUs', line: '동아리 지원 플랫폼' },
   { g: 'class', name: 'PushForm', line: 'AI 운동 자세 분석' },
   { g: 'class', name: '멋사 프론트 교육', line: '주차별 실습 슬라이드' },
-  { g: 'class', name: '군인 진로체험', line: '한국어·베트남어 강의' },
   { g: 'way', name: '지식 보관함', line: '프로젝트 지식을 한곳에' },
   { g: 'way', name: '스킬 모음', line: '일하는 방법 정리' },
   { g: 'way', name: '멀티 에이전트', line: 'Claude·Codex·Gemini 분업' },
 ];
 
 /** 공개본(GitHub Pages)에서 빼는 카드 */
-const PUBLIC_HIDDEN = new Set(['석유한잔', 'OX 퀴즈']);
+const PUBLIC_HIDDEN = new Set(['석유한잔']);
 const CARDS = PUBLIC_BUILD ? ALL_CARDS.filter((c) => !PUBLIC_HIDDEN.has(c.name)) : ALL_CARDS;
 
 const WAVES = 5;
@@ -95,7 +91,7 @@ function Wall({ step }: SlideProps) {
           ))}
         </div>
       </div>
-      <div className="relative mt-[2.2rem] grid flex-1 grid-cols-8 content-start gap-[0.7rem]">
+      <div className="relative mt-[2.2rem] grid flex-1 grid-cols-7 content-start gap-[0.7rem]">
         {CARDS.map((c, i) => {
           const w = waveOf(c.g);
           const shown = step >= w;
@@ -104,7 +100,7 @@ function Wall({ step }: SlideProps) {
           return (
             <motion.div
               key={c.name}
-              className={`relative h-[6rem] overflow-hidden rounded-[1.1rem] bg-surface py-[0.7rem] pr-[0.9rem] pl-[1.15rem] ${c.star ? 'ring-2 ring-accent/70' : 'ring-1 ring-white/5'}`}
+              className={`relative h-[5.5rem] overflow-hidden rounded-[1.1rem] bg-surface py-[0.7rem] pr-[0.9rem] pl-[1.15rem] ${c.star ? 'ring-2 ring-accent/70' : 'ring-1 ring-white/5'}`}
               initial={{ opacity: 0, scale: 0.85, y: 18 }}
               animate={shown ? { opacity: dim ? 0.28 : current || step === FINAL ? 1 : 0.6, scale: 1, y: 0 } : { opacity: 0, scale: 0.85, y: 18 }}
               transition={{ duration: 0.5, ease: EASE, delay: shown && current ? (i % 16) * 0.03 : 0 }}

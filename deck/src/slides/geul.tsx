@@ -247,15 +247,15 @@ function Iterate({ step }: SlideProps) {
       <div className="mt-[3.2rem] flex flex-col gap-[2.4rem]">
         <Round
           label="실행 기록을 읽어 보니"
-          found={['칸을 비웠다고 답했는데 그대로', '안 한 일을 했다고 답함', '없는 연락처를 지어냄']}
-          fix={['쓰고 나면 파일을 다시 열어 확인', '끝내기 전에 요청과 하나씩 대조', '자료에 없는 값은 먼저 묻기']}
+          found={['칸을 비웠다고 답했는데 그대로', '없는 연락처를 지어냄']}
+          fix={['쓰고 나면 파일을 다시 열어 확인', '자료에 없는 값은 먼저 묻기']}
           showFound={step >= 0}
           showFix={step >= 1}
         />
         <Round
           label="직접 써 보니"
-          found={['한 건에 4~7분, 너무 느림', '받은 원본이 .txt로 저장됨']}
-          fix={['서식별 땜질 대신 공통 원인을 고쳐 356초 → 89초', '파일 형식을 붙이는 곳을 한 곳으로']}
+          found={['한 건에 4~7분, 너무 느림']}
+          fix={['공통 원인을 고쳐 356초 → 89초']}
           showFound={step >= 2}
           showFix={step >= 2}
         />
@@ -298,9 +298,9 @@ function Numbers({ step }: SlideProps) {
 
 function WithAi({ step }: SlideProps) {
   const checks = [
-    { t: '점수만 보지 않는다', s: '요청 37개를 모두 통과해도 실행 기록을 읽어 결함 5개를 더 찾음' },
-    { t: '같은 종류를 한 번에', s: '특정 서식에 맞춘 땜질 대신, 모든 실행에 걸린 원인을 고침' },
-    { t: '다른 눈으로 다시', s: '다른 AI에게 교차 검토를 맡겨 결함 9건 반영' },
+    { t: '점수만 보지 않는다', s: '37개 다 통과해도 기록을 읽어 결함 5개 더' },
+    { t: '같은 종류를 한 번에', s: '땜질 대신 공통 원인을 고침' },
+    { t: '다른 눈으로 다시', s: '다른 AI의 교차 검토로 결함 9건' },
   ];
   return (
     <Body className="flex flex-col">

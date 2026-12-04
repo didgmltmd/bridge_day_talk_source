@@ -1,10 +1,10 @@
 import { motion } from 'motion/react';
-import { CONFIG } from '../config';
+import { asset, CONFIG, PUBLIC_BUILD } from '../config';
 import { Roadmap } from '../deck/Roadmap';
 import { ROAD, STAGES } from '../deck/sections';
 import type { SlideDef, SlideProps } from '../deck/types';
 import { EASE, Reveal, TypeLines, Words } from '../ui/motion';
-import { Body, Title } from './kit';
+import { Body, Step, Title } from './kit';
 
 /** 1. 표지: "개발자가 아니라" → 다음 동작에 "해결사다"가 떠오르고 밑줄이 그어진다 */
 function Cover({ step }: SlideProps) {
@@ -38,6 +38,60 @@ function Cover({ step }: SlideProps) {
         {CONFIG.dept} {CONFIG.presenter}
       </Reveal>
     </div>
+  );
+}
+
+/**
+ * 자기소개에 보일 수상 이력.
+ * 이래가꼬는 공개본(GitHub Pages)에서 뺀다. 글이 공개본 JS에 아예 들어가지 않게 빌드 때 정해지는 값(import.meta.env.MODE)으로 고른다.
+ */
+const AWARDS: { title: string; detail: string }[] = [
+  { title: '교내 해커톤', detail: '우승 3회 · 2등 1회' },
+  ...(import.meta.env.MODE === 'pages' ? [] : [{ title: '이래가꼬', detail: '대상' }]),
+  { title: 'AID 전환 바이브톤', detail: '최우수상' },
+  { title: 'ESG 리빙랩 (마산대학교와 함께)', detail: '2등' },
+];
+
+/**
+ * 자기소개 사진(public/assets/me/). 주인이 photos 폴더에 넣으면 webp로 바꿔 여기에 적는다.
+ * 비어 있으면 수상 이력만 가운데에 보인다.
+ */
+const ME_PHOTOS: { src: string; caption: string; publicOk: boolean }[] = [];
+
+/** 1-2. 자기소개: 이름 → 수상 이력이 한 줄씩 → (사진) */
+function About({ step }: SlideProps) {
+  const awards = AWARDS;
+  const photos = ME_PHOTOS.filter((p) => !PUBLIC_BUILD || p.publicOk);
+  return (
+    <Body className={`grid items-center gap-[7rem] ${photos.length ? 'grid-cols-[1fr_1fr]' : 'grid-cols-1 px-[16rem]'}`}>
+      <div>
+        <Reveal delay={0.1} className="text-[2rem] font-bold text-sub">
+          {CONFIG.dept} 3학년
+        </Reveal>
+        <Title text={`안녕하세요, *${CONFIG.presenter}*입니다`} className="mt-[1.4rem] text-[5.6rem]" delay={0.2} />
+        <ul className="mt-[5rem] flex flex-col gap-[2.2rem]">
+          {awards.map((a, i) => (
+            <Step key={a.title} on={step >= 1} delay={0.1 + i * 0.14} y={18} className="flex items-baseline gap-[2rem]">
+              <span className="h-[0.9rem] w-[0.9rem] shrink-0 translate-y-[-0.3rem] rounded-full bg-accent" />
+              <span className="text-[2.6rem] font-bold tracking-[-0.02em]">{a.title}</span>
+              <span className="text-[2.6rem] font-extrabold ink-accent">{a.detail}</span>
+            </Step>
+          ))}
+        </ul>
+      </div>
+      {photos.length > 0 && (
+        <div className={`grid gap-[2rem] ${photos.length > 1 ? 'grid-rows-2' : ''}`}>
+          {photos.map((p, i) => (
+            <Step key={p.src} on={step >= 2} delay={0.1 + i * 0.2} y={24}>
+              <figure>
+                <img src={asset(p.src)} alt={p.caption} className="max-h-[30rem] w-full rounded-[2rem] object-cover ring-1 ring-white/10" />
+                <figcaption className="mt-[1rem] text-[1.5rem] font-semibold text-sub">{p.caption}</figcaption>
+              </figure>
+            </Step>
+          ))}
+        </div>
+      )}
+    </Body>
   );
 }
 
@@ -147,6 +201,16 @@ export const INTRO: SlideDef[] = [
     notes:
       '안녕하세요, AI소프트웨어학과 양희승입니다.\n(넘기며) 오늘 제목은 "개발자가 아니라 해결사다"예요. 제가 만든 것들을 이 말 하나로 묶어 보려고 해요.',
     Component: Cover,
+  },
+  {
+    id: 'about',
+    section: 'intro',
+    title: '저는요',
+    // 사진이 있으면 이름 → 수상 → 사진, 없으면 이름 → 수상
+    steps: ME_PHOTOS.some((p) => !PUBLIC_BUILD || p.publicOk) ? 3 : 2,
+    rail: 'none',
+    notes: '간단히 제 소개부터 할게요. AI소프트웨어학과 3학년 양희승입니다.\n(넘기며) 학교 해커톤에서 우승 세 번, 2등 한 번을 했고, 이래가꼬 대상, AID 전환 바이브톤 최우수상, 마산대와 함께한 ESG 리빙랩 2등을 받았어요.\n상보다 중요한 건, 전부 누군가의 문제를 풀려고 만든 것들이라는 거예요.',
+    Component: About,
   },
   {
     id: 'question',

@@ -8,10 +8,12 @@ const NBSP = String.fromCharCode(160);
 
 /**
  * 머리글(위)과 4단계 띠(아래)를 피해 본문을 놓는 자리.
- * 1920×1080 판 기준: 좌우 7rem, 위 10.5rem, 아래 9rem 비움.
+ * 1920×1080 판 기준: 좌우 10rem, 위 12rem, 아래 10.5rem 비움.
+ * (2026-12-05 주인 "전체적으로 너무 꽉 차, 여유가 필요해" → 좌우 7 → 10, 위 10.5 → 12, 아래 9 → 10.5)
+ * 여유는 e2e/density.mjs 로 잰다(장마다 글자 수·가장자리 여백).
  */
 export function Body({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`absolute inset-0 px-[7rem] pt-[10.5rem] pb-[9rem] ${className}`}>{children}</div>;
+  return <div className={`absolute inset-0 px-[10rem] pt-[12rem] pb-[10.5rem] ${className}`}>{children}</div>;
 }
 
 /**
@@ -99,7 +101,7 @@ export function Stat({ value, unit, label, className = '' }: { value: ReactNode;
 /** 그림 밑 작은 출처 표시(일부러 작게 두는 글자라 data-fine-print로 표시한다) */
 export function Credit({ children }: { children: ReactNode }) {
   return (
-    <p data-fine-print className="absolute right-[7rem] bottom-[6.6rem] text-[1.1rem] text-faint">
+    <p data-fine-print className="absolute right-[10rem] bottom-[6.6rem] text-[1.1rem] text-faint">
       {children}
     </p>
   );

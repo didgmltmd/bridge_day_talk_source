@@ -52,6 +52,8 @@ const hits = banned.filter((re) => re.test(text)).map(String);
 // 석유한잔(이래가꼬) 구간: 회사·현장 글과 그림이 빠졌나
 for (const word of ['금호', '이래가꼬', '울산', '지게차', 'assets/petro']) if (text.includes(word)) hits.push(`석유한잔: ${word}`);
 if (existsSync(join(out, 'assets', 'petro'))) hits.push('석유한잔: assets/petro 폴더');
+// 발표용에만 쓰는 사진(비공개 출처·얼굴)
+if (existsSync(join(out, 'assets', 'me-local')) || text.includes('me-local/')) hits.push('발표용 사진: me-local');
 
 if (notes.length === 0) throw new Error('발표자 메모를 하나도 찾지 못했어요. 검사 규칙을 확인해 주세요.');
 if (leaks.length || hits.length) {

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { asset, CONFIG, PUBLIC_BUILD } from '../config';
+import { asset, CONFIG } from '../config';
 import { Roadmap } from '../deck/Roadmap';
 import { ROAD, STAGES } from '../deck/sections';
 import type { SlideDef, SlideProps } from '../deck/types';
@@ -53,15 +53,23 @@ const AWARDS: { title: string; detail: string }[] = [
 ];
 
 /**
- * 자기소개 사진(public/assets/me/). 주인이 photos 폴더에 넣으면 webp로 바꿔 여기에 적는다.
+ * 자기소개 활동사진. 상장 사진은 넣지 않는다(2026-12-05 주인: 수상은 글로만).
+ * 러닝메이트 사진은 비공개 저장소(learningmate_frontend)에 있던 것이고 학생 얼굴이 보여, 발표용에만 넣는다.
+ * 그림은 public/assets/me-local/ (공개본 빌드에서 폴더째 지움), 목록도 공개본 JS에 들어가지 않게 빌드 때 고른다.
  * 비어 있으면 수상 이력만 가운데에 보인다.
  */
-const ME_PHOTOS: { src: string; caption: string; publicOk: boolean }[] = [];
+const ME_PHOTOS: { src: string; caption: string }[] =
+  import.meta.env.MODE === 'pages'
+    ? []
+    : [
+        { src: 'me-local/learningmate-html-basics.webp', caption: '러닝메이트 · HTML 기초 강의' },
+        { src: 'me-local/learningmate-computer-basics.webp', caption: '러닝메이트 · 컴퓨터 기초 강의' },
+      ];
 
 /** 1-2. 자기소개: 이름 → 수상 이력이 한 줄씩 → (사진) */
 function About({ step }: SlideProps) {
   const awards = AWARDS;
-  const photos = ME_PHOTOS.filter((p) => !PUBLIC_BUILD || p.publicOk);
+  const photos = ME_PHOTOS;
   return (
     <Body className={`grid items-center gap-[7rem] ${photos.length ? 'grid-cols-[1fr_1fr]' : 'grid-cols-1 px-[16rem]'}`}>
       <div>
@@ -84,7 +92,7 @@ function About({ step }: SlideProps) {
           {photos.map((p, i) => (
             <Step key={p.src} on={step >= 2} delay={0.1 + i * 0.2} y={24}>
               <figure>
-                <img src={asset(p.src)} alt={p.caption} className="max-h-[30rem] w-full rounded-[2rem] object-cover ring-1 ring-white/10" />
+                <img src={asset(p.src)} alt={p.caption} className="h-[17rem] w-full rounded-[2rem] object-cover ring-1 ring-white/10" />
                 <figcaption className="mt-[1rem] text-[1.5rem] font-semibold text-sub">{p.caption}</figcaption>
               </figure>
             </Step>
@@ -207,7 +215,7 @@ export const INTRO: SlideDef[] = [
     section: 'intro',
     title: '저는요',
     // 사진이 있으면 이름 → 수상 → 사진, 없으면 이름 → 수상
-    steps: ME_PHOTOS.some((p) => !PUBLIC_BUILD || p.publicOk) ? 3 : 2,
+    steps: ME_PHOTOS.length ? 3 : 2,
     rail: 'none',
     notes: '간단히 제 소개부터 할게요. AI소프트웨어학과 3학년 양희승입니다.\n(넘기며) 학교 해커톤에서 우승 세 번, 2등 한 번을 했고, 이래가꼬 대상, AID 전환 바이브톤 최우수상, 마산대와 함께한 ESG 리빙랩 2등을 받았어요.\n상보다 중요한 건, 전부 누군가의 문제를 풀려고 만든 것들이라는 거예요.',
     Component: About,

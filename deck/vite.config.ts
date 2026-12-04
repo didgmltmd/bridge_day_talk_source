@@ -31,8 +31,8 @@ function stripNotes(): Plugin {
   };
 }
 
-/** 공개본에서 빼는 그림 폴더(public/assets 아래). 석유한잔 구간은 공개본에 없다 */
-const PUBLIC_HIDDEN_ASSETS = ['petro'];
+/** 공개본에서 빼는 그림 폴더(public/assets 아래). 석유한잔 구간, 발표용에만 쓰는 사진(me-local) */
+const PUBLIC_HIDDEN_ASSETS = ['petro', 'me-local'];
 
 /** 공개본 빌드 결과에서 쓰지 않는 그림 폴더를 지운다(public/ 은 통째로 복사되므로) */
 function dropHiddenAssets(): Plugin {

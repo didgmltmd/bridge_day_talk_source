@@ -4,6 +4,7 @@ import { CLOSING } from './closing';
 import { FESTIVAL } from './festival';
 import { GAME } from './game';
 import { GEUL } from './geul';
+import { GEUL_DEMO } from './geulDemo';
 import { INTRO } from './intro';
 import { PETRO } from './petro';
 import { RAID_MOOD } from './raidMood';
@@ -19,7 +20,8 @@ export const SLIDES: SlideDef[] = [
   ...GAME.slice(-1),
   ...FESTIVAL,
   ...PETRO,
-  ...GEUL,
+  // 글자리: '해결' 설명 장(geul-flow) 대신 실제 시연 영상
+  ...GEUL.flatMap((s) => (s.id === 'geul-flow' ? GEUL_DEMO : [s])),
   ...WALL,
   ...(PUBLIC_BUILD ? CLOSING.filter((s) => s.id !== 'quiz') : CLOSING),
 ];

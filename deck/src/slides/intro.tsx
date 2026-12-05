@@ -43,11 +43,11 @@ function Cover({ step }: SlideProps) {
 
 /**
  * 자기소개에 보일 수상 이력.
- * 이래가꼬는 공개본(GitHub Pages)에서 뺀다. 글이 공개본 JS에 아예 들어가지 않게 빌드 때 정해지는 값(import.meta.env.MODE)으로 고른다.
+ * 공개본에도 모두 보인다(2026-12-05 주인: 이래가꼬 대상도 공개본에 넣기. 석유한잔 구간 자체는 공개본에서 계속 뺀다).
  */
 const AWARDS: { title: string; detail: string }[] = [
   { title: '교내 해커톤', detail: '우승 3회 · 2등 1회' },
-  ...(import.meta.env.MODE === 'pages' ? [] : [{ title: '이래가꼬', detail: '대상' }]),
+  { title: '이래가꼬', detail: '대상' },
   { title: 'AID 전환 바이브톤', detail: '최우수상' },
   { title: 'ESG 리빙랩 (마산대학교와 함께)', detail: '2등' },
 ];

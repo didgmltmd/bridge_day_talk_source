@@ -9,7 +9,7 @@ const port = 5199;
 const live = process.argv[2];
 const server = live ? null : spawn('npx', ['vite', 'preview', '--mode', 'pages', '--outDir', 'dist-pages', '--port', String(port), '--strictPort'], { shell: true, stdio: 'ignore' });
 const url = live ?? `http://localhost:${port}/`;
-const BANNED = ['석유한잔', '이래가꼬', '금호', 'OX 퀴즈', '퀴즈', '폰으로 찍고'];
+const BANNED = ['석유한잔', '금호', 'OX 퀴즈', '퀴즈', '폰으로 찍고'];
 let ok = true;
 const fail = (m) => { ok = false; console.error('실패:', m); };
 try {

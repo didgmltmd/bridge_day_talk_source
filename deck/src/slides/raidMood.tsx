@@ -1,4 +1,4 @@
-// RAIDROOM · 인벤 민심 분석기: 인벤 제목으로 민심을 재고, 라방 전후로 어떻게 바뀌었는지 보여 준다.
+// RAIDROOM · 인벤 민심 분석기: 인벤 제목으로 민심을 재고, 커뮤니티가 끓는 날이 숫자로 보인다는 것을 보여 준다.
 // 수치와 출처는 raidMood.data.ts 에 있다.
 
 import { motion } from 'motion/react';
@@ -6,7 +6,7 @@ import { asset } from '../config';
 import type { SlideDef, SlideProps } from '../deck/types';
 import { CountUp, EASE, Reveal } from '../ui/motion';
 import { Body, Credit, Step, Title } from './kit';
-import { MOOD_COMPARE, MOOD_DAILY, MOOD_LIVES, MOOD_TITLES } from './raidMood.data';
+import { MOOD_DAILY, MOOD_LIVES, MOOD_SPIKE, MOOD_TITLES } from './raidMood.data';
 
 const MOOD_SHOT = 'raid/mood-top.webp';
 
@@ -58,8 +58,7 @@ const pathOf = (from: number, to: number) =>
     .join(' ');
 
 const LINE = pathOf(0, MOOD_DAILY.length - 1);
-const AFTER_FROM = indexOf('11/6');
-const AFTER = pathOf(AFTER_FROM, MOOD_DAILY.length - 1);
+const SPIKE_AT = indexOf(MOOD_SPIKE.day);
 const pct = (v: number) => `${Math.round(v)}%`;
 
 function MoodChart({ step }: SlideProps) {
@@ -123,17 +122,18 @@ function MoodChart({ step }: SlideProps) {
             animate={{ pathLength: 1 }}
             transition={{ duration: 1.8, ease: EASE, delay: 0.5 }}
           />
-          {/* 8주년 라방 뒤 구간: 마지막 동작에서 초록으로 덮는다 */}
-          <motion.path
-            d={AFTER}
+          {/* 가장 크게 끓은 날: 마지막 동작에서 점을 키우고 고리를 두른다 */}
+          <motion.circle
+            cx={xAt(SPIKE_AT)}
+            cy={yAt(MOOD_DAILY[SPIKE_AT].neg)}
+            r={22}
             fill="none"
-            stroke="var(--color-ok)"
-            strokeWidth={5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={step >= 2 ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: step >= 2 ? 0.2 : 0 }}
+            stroke="var(--color-x)"
+            strokeWidth={3}
+            initial={{ opacity: 0, scale: 0.4 }}
+            animate={step >= 2 ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.4 }}
+            transition={{ duration: 0.6, ease: EASE, delay: step >= 2 ? 0.2 : 0 }}
+            style={{ transformOrigin: `${xAt(SPIKE_AT)}px ${yAt(MOOD_DAILY[SPIKE_AT].neg)}px` }}
           />
           {MOOD_DAILY.map((d, i) => (
             <motion.circle
@@ -144,8 +144,9 @@ function MoodChart({ step }: SlideProps) {
               stroke="var(--color-bg)"
               strokeWidth={3}
               initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1, fill: step >= 2 && i >= AFTER_FROM ? 'var(--color-ok)' : 'var(--color-x)' }}
-              transition={{ duration: 0.4, ease: EASE, delay: step >= 2 ? 0.2 : 0.5 + (i / MOOD_DAILY.length) * 1.6 }}
+              fill="var(--color-x)"
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4, ease: EASE, delay: 0.5 + (i / MOOD_DAILY.length) * 1.6 }}
               style={{ transformOrigin: `${xAt(i)}px ${yAt(d.neg)}px` }}
             />
           ))}
@@ -170,27 +171,26 @@ function MoodChart({ step }: SlideProps) {
 }
 
 function Live({ step }: SlideProps) {
-  const { anniversary, roigwaen } = MOOD_COMPARE;
   return (
     <Body className="flex flex-col">
-      <Title text="라방이 끝나면, *민심*부터 확인했습니다" className="text-[4.6rem]" />
+      <Title text="커뮤니티가 *끓는 날*이, 숫자로 보였습니다" className="text-[4.6rem]" />
       <Reveal delay={0.4} className="mt-[1rem] text-[1.8rem] font-semibold text-sub">
         인벤 자유게시판 · 하루 동안 올라온 글 중 <span className="text-ink">부정 글 비율</span>
       </Reveal>
       <div className="mt-[1.6rem] grid grid-cols-[1fr_25rem] items-center gap-[4.5rem]">
         <MoodChart step={step} />
         <Step on={step >= 2} delay={0.5}>
-          <p className="text-[1.6rem] font-bold text-sub">8주년 라방 앞뒤 3일</p>
-          <p className="mt-[1.4rem] text-[3rem] leading-none font-bold text-sub tabular-nums">{pct(anniversary.before)} →</p>
-          <p className="mt-[0.8rem] text-[9rem] leading-none font-extrabold tracking-[-0.04em] tabular-nums">
-            {Math.round(anniversary.after)}
+          <p className="text-[1.6rem] font-bold text-sub">{MOOD_SPIKE.day} · 로이괜 하루 전</p>
+          <p className="mt-[1.4rem] text-[3rem] leading-none font-bold text-sub tabular-nums">{pct(MOOD_SPIKE.before)} →</p>
+          <p className="mt-[0.8rem] text-[9rem] leading-none font-extrabold tracking-[-0.04em] text-x tabular-nums">
+            {Math.round(MOOD_SPIKE.after)}
             <span className="ml-[0.4rem] text-[3.4rem] font-bold text-sub">%</span>
           </p>
-          <p className="mt-[1.4rem] text-[1.9rem] font-bold">부정 글이 절반으로</p>
+          <p className="mt-[1.4rem] text-[1.9rem] font-bold">하루 만에 부정 글이 두 배 가까이</p>
           <p className="mt-[2.6rem] text-[1.5rem] leading-[1.5] font-semibold text-faint">
-            로이괜 라방 땐 {pct(roigwaen.before)} → {pct(roigwaen.after)}
+            추천 10개 넘은 인기글은
             <br />
-            거의 그대로였어요
+            {pct(MOOD_SPIKE.popular)}가 부정
           </p>
         </Step>
       </div>
@@ -212,10 +212,10 @@ export const RAID_MOOD: SlideDef[] = [
   {
     id: 'game-mood-live',
     section: 'game',
-    title: 'RAIDROOM · 라방 전후 민심',
+    title: 'RAIDROOM · 끓는 날의 민심',
     stage: 'find',
     steps: 3,
-    notes: '저는 로아 라방이 끝나면 인벤 민심부터 봤어요. 빨간 선이 하루 동안 올라온 글 중 부정 글 비율이에요.\n(넘기며) 10월 29일 "로이괜" 방송에서 디렉터 사임이 발표됐는데, 앞뒤 3일 부정 비율은 29%에서 28%, 거의 그대로였어요. 그리고 11월 6일 8주년 라방.\n(넘기며) 새 디렉터가 골드 획득 캐릭터 제한 완화 같은 걸 발표하자 25%에서 13%로 절반이 됐어요. 그날 저녁 7시 한 시간에만 글이 941개, 평소 같은 시간의 9배 가까이 올라왔어요.\n(근거: inven_posts 라방 날을 뺀 앞뒤 3일 합산 부정 비율 / 날짜: 인벤 기사 322753, Inven Global 28281)',
+    notes: '저는 로아 라방 전후로 인벤 민심을 보곤 했어요. 빨간 선이 하루 동안 올라온 글 중 부정 글 비율이에요.\n(넘기며) 점선이 라방이에요. 10월 29일 로이괜, 11월 6일 8주년 라방.\n(넘기며) 가장 크게 끓은 날은 로이괜 하루 전인 10월 28일이었어요. 하루 만에 부정 글이 23%에서 40%로, 추천 10개 넘은 인기글은 절반 넘게 부정이었어요. "로이괜에서 절대 언급 안 할 패치들 모음" 같은 글이 맨 위에 있었어요. 커뮤니티 분위기가 숫자로 보이니까, 무엇이 문제인지도 같이 보였어요.\n(근거: RAIDROOM DB inven_posts 일별 집계, 제목만 보는 지표 / 로이괜 날짜: 인벤 기사 322753)',
     Component: Live,
   },
 ];

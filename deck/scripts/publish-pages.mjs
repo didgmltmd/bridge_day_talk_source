@@ -50,7 +50,7 @@ const leaks = notes
 const banned = [/tail[0-9a-f]+\.ts\.net/i, /\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b/];
 const hits = banned.filter((re) => re.test(text)).map(String);
 // 석유한잔(이래가꼬) 구간: 회사·현장 글과 그림이 빠졌나
-for (const word of ['금호', '이래가꼬', '울산', '지게차', 'assets/petro']) if (text.includes(word)) hits.push(`석유한잔: ${word}`);
+for (const word of ['금호', '울산', '지게차', 'assets/petro']) if (text.includes(word)) hits.push(`석유한잔: ${word}`);
 if (existsSync(join(out, 'assets', 'petro'))) hits.push('석유한잔: assets/petro 폴더');
 // 발표용에만 쓰는 사진(비공개 출처·얼굴)
 if (existsSync(join(out, 'assets', 'me-local')) || text.includes('me-local/')) hits.push('발표용 사진: me-local');
